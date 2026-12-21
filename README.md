@@ -15,6 +15,28 @@
   <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-16A34A?style=flat-square" alt="100% Offline" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/DSG-KeyGen-v0.1.0-debug.apk">
+    <img src="https://img.shields.io/badge/Download%20APK-v0.1.0%20(230.5%20MB)-0891B2?style=for-the-badge&logo=android&logoColor=white" alt="Download DSG KeyGen APK" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest">
+    <img src="https://img.shields.io/badge/All%20Releases-GitHub-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="View Releases" />
+  </a>
+</p>
+
+---
+
+## Preview
+
+<p align="center">
+  <img src="./preview-voice-clipboard.jpg" alt="DSG KeyGen Voice Dictation and 24h Smart Clipboard Preview" width="88%" />
+</p>
+
+<p align="center">
+  <img src="./preview-keyboard.png" alt="DSG KeyGen English & Hinglish QWERTY Keyboard on Mobile" width="32%" />
+</p>
+
 ---
 
 ## Overview
@@ -29,7 +51,7 @@
 
 - **Offline Hinglish Voice Dictation**
   - Powered by a bundled on-device **Altslate Small (`Q5_0`)** Whisper model running on CPU (`ARMv8.2 FP16`).
-  - Always-on **Smart Punctuation** (`HinglishFormatter`) formats spoken text cleanly with zero added latency.
+  - Always-on **Smart Punctuation** formats spoken text cleanly with zero added latency.
   - Persistent **Undo** &amp; **Retry** buttons stay visible on the Voice page until you act on them or edit text.
   - **Hold Spacebar for 1.5s** on the Voice page to **Select All** in the active app's text box — wipe a bad dictation with one Backspace.
   - Built-in **Voice Test** card right on the Home screen to test recording speed and accuracy.
@@ -57,15 +79,16 @@
 
 ---
 
-## Download
+## Download &amp; Verify
+
+- **Direct Download:** [DSG-KeyGen-v0.1.0-debug.apk](https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/DSG-KeyGen-v0.1.0-debug.apk)
+- **Releases Page:** [github.com/abhijit-108/DSG_KeyGen/releases/latest](https://github.com/abhijit-108/DSG_KeyGen/releases/latest)
 
 | File | Version | Package | ABI | Size | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
 | `DSG-KeyGen-v0.1.0-debug.apk` | `0.1.0` | `com.dsg.keygen` | `arm64-v8a` | `230.5 MB` | `1D50B53B23AB935C11D1BBECC212EAC5FFFD8A41B495FC9AA2716CC283A9AD25` |
 
-> The APK size includes the bundled **~167 MB** offline Whisper model so voice dictation works immediately after installation with no extra downloads.
->
-> **GitHub upload note:** Because the APK is over 100 MB, attach `DSG-KeyGen-v0.1.0-debug.apk` to a **GitHub Release** (or track it with Git LFS) rather than pushing it as a regular git blob.
+> The APK includes the bundled **~167 MB** offline Whisper model so voice dictation works immediately after installation with no extra downloads.
 
 Verify integrity using `SHA256SUMS.txt`:
 
