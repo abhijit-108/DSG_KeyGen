@@ -29,21 +29,14 @@
 
 ## Preview
 
-### App — Home &amp; Settings
+### Home · Settings · English / Hinglish Keyboard
 <p align="center">
-  <img src="./preview-home-settings.jpg" alt="DSG KeyGen Home and Settings Screens" width="90%" />
+  <img src="./preview-row-1.jpg" alt="DSG KeyGen Home, Settings, and QWERTY Keyboard" width="100%" />
 </p>
 
-### Keyboard — Voice Dictation &amp; 24h Smart Clipboard
+### Voice Dictation · Emoji Panel · 24h Smart Clipboard
 <p align="center">
-  <img src="./preview-voice-clipboard.jpg" alt="DSG KeyGen Voice Dictation and 24h Smart Clipboard" width="90%" />
-</p>
-
-### Keyboard — English/Hinglish QWERTY &amp; Emoji Panel
-<p align="center">
-  <img src="./preview-keyboard.png" alt="DSG KeyGen English and Hinglish QWERTY Keyboard" width="38%" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="./preview-emoji.jpg" alt="DSG KeyGen Emoji Panel" width="38%" />
+  <img src="./preview-row-2.jpg" alt="DSG KeyGen Voice Dictation, Emoji Panel, and 24h Smart Clipboard" width="100%" />
 </p>
 
 ---
@@ -71,7 +64,7 @@
   - Bundled **20,000+ word** offline frequency dictionary (`English + Hinglish`).
   - Live **prefix autocomplete** as you type (`bu` → `but`, `buy`, `busy`).
   - Built-in **offline fuzzy spell-correction** (catches missing, extra, wrong, and swapped letters like `dangrous` → `dangerous`).
-  - **Self-learning personal dictionary:** tap your exact typed word in the middle of the suggestion bar to save it silently; manage or delete words under **Settings → Learned Words**.
+  - **Self-learning personal dictionary:** tap your exact typed word in the middle of the suggestion bar to save it silently; next time it ranks at the top. Manage or delete words under **Settings → Learned Words**.
   - Instant grammar &amp; contraction fixes plus **next-word prediction** after Space.
   - Left-aligned scrollable suggestion bar (up to 5 chips) and spacebar cursor dragging.
 
