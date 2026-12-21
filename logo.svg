@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E131B"/>
+      <stop offset="55%" stop-color="#080A0F"/>
+      <stop offset="100%" stop-color="#111022"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="18" y1="18" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.7"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="39" y1="71" x2="69" y2="71" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <clipPath id="roundedIcon">
+      <rect x="0" y="0" width="108" height="108" rx="24" ry="24"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#roundedIcon)">
+    <!-- Background -->
+    <rect x="0" y="0" width="108" height="108" fill="url(#bgGrad)"/>
+
+    <!-- Subtle outer cyan/violet keycap rim glow -->
+    <path d="M24,18 L84,18 Q90,18 90,24 L90,84 Q90,90 84,90 L24,90 Q18,90 18,84 L18,24 Q18,18 24,18 Z"
+          fill="none" stroke="url(#rimGrad)" stroke-width="1.6"/>
+
+    <!-- Keycap inner face -->
+    <path d="M27,22 L81,22 Q86,22 86,27 L86,79 Q86,84 81,84 L27,84 Q22,84 22,79 L22,27 Q22,22 27,22 Z"
+          fill="#13161E"/>
+
+    <!-- Bold geometric "D" -->
+    <path fill="#F1F5F9"
+          d="M29,36 L36,36 C41.5,36 44,39.8 44,46.5 C44,53.2 41.5,57 36,57 L29,57 Z M33.5,40 L33.5,53 L35.8,53 C38.5,53 39.5,50.8 39.5,46.5 C39.5,42.2 38.5,40 35.8,40 Z"/>
+
+    <!-- Bold geometric "S" -->
+    <path fill="#F1F5F9"
+          d="M60.2,40.3 L56.1,41.2 C55.8,40 54.8,39.2 53.3,39.2 C51.6,39.2 50.6,40 50.6,41.2 C50.6,42.4 51.5,43 53.8,43.6 L55.4,44 C59.1,44.9 61,46.8 61,50.6 C61,54.8 57.9,57.4 53.5,57.4 C49,57.4 46.1,54.9 45.7,51 L50,50.2 C50.3,52.2 51.6,53.5 53.6,53.5 C55.5,53.5 56.6,52.5 56.6,51.1 C56.6,49.8 55.6,49.1 53.2,48.5 L51.4,48 C47.9,47.1 46.2,45 46.2,41.6 C46.2,37.8 49.1,35.4 53.4,35.4 C57.3,35.4 59.7,37.4 60.2,40.3 Z"/>
+
+    <!-- Bold geometric "G" -->
+    <path fill="#F1F5F9"
+          d="M78.8,42 L74.5,42.8 C74,40.7 72.7,39.6 70.9,39.6 C68.4,39.6 67.2,42 67.2,46.5 C67.2,51.2 68.5,53.5 71.2,53.5 C73.3,53.5 74.6,52.1 74.8,49.6 L71.2,49.6 L71.2,46 L79.2,46 L79.2,57 L75.6,57 L75.3,54.8 C74.2,56.5 72.5,57.4 70.3,57.4 C65.7,57.4 62.6,53.4 62.6,46.5 C62.6,39.5 65.8,35.4 71,35.4 C75.2,35.4 78,37.8 78.8,42 Z"/>
+
+    <!-- 5-bar Cyan-to-Violet Voice Waveform -->
+    <path fill="url(#waveGrad)" d="M39,69 a2,2 0 0 1 4,0 v3 a2,2 0 0 1 -4,0 z"/>
+    <path fill="url(#waveGrad)" d="M45.5,65.5 a2,2 0 0 1 4,0 v10 a2,2 0 0 1 -4,0 z"/>
+    <path fill="url(#waveGrad)" d="M52,62 a2,2 0 0 1 4,0 v17 a2,2 0 0 1 -4,0 z"/>
+    <path fill="url(#waveGrad)" d="M58.5,66 a2,2 0 0 1 4,0 v9 a2,2 0 0 1 -4,0 z"/>
+    <path fill="url(#waveGrad)" d="M65,69 a2,2 0 0 1 4,0 v3 a2,2 0 0 1 -4,0 z"/>
+  </g>
+</svg>
