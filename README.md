@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Version-0.1.0-0891B2?style=flat-square" alt="Version 0.1.0" />
   <img src="https://img.shields.io/badge/Android-9.0%2B%20(API%2028%2B)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 9.0+" />
   <img src="https://img.shields.io/badge/ABI-arm64--v8a-1E293B?style=flat-square" alt="arm64-v8a" />
-  <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-16A34A?style=flat-square" alt="100% Offline" />
+  <img src="https://img.shields.io/badge/Privacy-Offline--First-16A34A?style=flat-square" alt="Offline-First" />
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@
 
 **DSG KeyGen** is a privacy-first Android keyboard combining an **on-device Whisper voice engine** for Hinglish dictation with a fast, minimal English/Hinglish typing experience, a **24-hour Smart Clipboard**, and automatic **Light / Dark** adaptation.
 
-> **100% Offline — No Internet Permission:** Voice transcription, dictionary learning, spell correction, and clipboard history all run locally on your device. Nothing is uploaded to any server.
+> **Offline-First — Private by Design:** Voice transcription, dictionary learning, spell correction, and clipboard history all run 100% locally on your device. Nothing you type, say, or copy is ever sent to any server. Network access is used **only** when you manually check for and download updates from GitHub Releases under **Settings → Updates**.
 
 ---
 
@@ -80,6 +80,10 @@
   - **Phones:** Full-width docked keyboard.
   - **Tablets:** Automatically floats at phone size with smooth bottom-handle dragging and per-orientation saved position.
   - One-tap **`Switch`** button in both **Home** and **Settings** to toggle quickly between DSG KeyGen and your default keyboard.
+
+- **In-App GitHub Updater**
+  - Check for new releases directly from **Settings → Updates**.
+  - View the latest GitHub release changelog, download the new APK with a live progress bar, and launch the system installer in-app.
 
 ---
 
@@ -120,8 +124,10 @@ sha256sum -c SHA256SUMS.txt
 | `RECORD_AUDIO` | On-device offline voice dictation |
 | `VIBRATE` | Subtle haptic feedback on key presses |
 | `READ_MEDIA_IMAGES` / `READ_EXTERNAL_STORAGE` (API ≤ 32) | Optional automatic capture of recent screenshots into the 24h Clipboard |
+| `INTERNET` | **Used only** when you check for and download updates from GitHub Releases in **Settings → Updates** |
+| `REQUEST_INSTALL_PACKAGES` | Opens the Android installer after downloading an update APK from GitHub Releases |
 
-**No `INTERNET` permission** is declared.
+All typing, voice dictation, learned words, and clipboard data stay strictly on your device.
 
 ---
 
