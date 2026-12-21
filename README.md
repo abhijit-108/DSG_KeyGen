@@ -29,12 +29,21 @@
 
 ## Preview
 
+### App — Home &amp; Settings
 <p align="center">
-  <img src="./preview-voice-clipboard.jpg" alt="DSG KeyGen Voice Dictation and 24h Smart Clipboard Preview" width="88%" />
+  <img src="./preview-home-settings.jpg" alt="DSG KeyGen Home and Settings Screens" width="90%" />
 </p>
 
+### Keyboard — Voice Dictation &amp; 24h Smart Clipboard
 <p align="center">
-  <img src="./preview-keyboard.png" alt="DSG KeyGen English & Hinglish QWERTY Keyboard on Mobile" width="32%" />
+  <img src="./preview-voice-clipboard.jpg" alt="DSG KeyGen Voice Dictation and 24h Smart Clipboard" width="90%" />
+</p>
+
+### Keyboard — English/Hinglish QWERTY &amp; Emoji Panel
+<p align="center">
+  <img src="./preview-keyboard.png" alt="DSG KeyGen English and Hinglish QWERTY Keyboard" width="38%" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="./preview-emoji.jpg" alt="DSG KeyGen Emoji Panel" width="38%" />
 </p>
 
 ---
@@ -57,10 +66,12 @@
   - Built-in **Voice Test** card right on the Home screen to test recording speed and accuracy.
 
 - **Smart English &amp; Hinglish QWERTY Keyboard**
+  - **English QWERTY opens by default** every time you tap a text box.
+  - True **multi-touch rollover** for fast two-thumb typing with off-thread spell-checking.
   - Bundled **20,000+ word** offline frequency dictionary (`English + Hinglish`).
   - Live **prefix autocomplete** as you type (`bu` → `but`, `buy`, `busy`).
   - Built-in **offline fuzzy spell-correction** (catches missing, extra, wrong, and swapped letters like `dangrous` → `dangerous`).
-  - **Self-learning personal dictionary:** tap your exact typed word in the middle of the suggestion bar to save it silently; next time it ranks at the top. Manage or delete words under **Settings → Learned Words**.
+  - **Self-learning personal dictionary:** tap your exact typed word in the middle of the suggestion bar to save it silently; manage or delete words under **Settings → Learned Words**.
   - Instant grammar &amp; contraction fixes plus **next-word prediction** after Space.
   - Left-aligned scrollable suggestion bar (up to 5 chips) and spacebar cursor dragging.
 
