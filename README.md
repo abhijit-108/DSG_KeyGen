@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.1.3-0F6B72?style=flat-square" alt="Version 2.1.3" />
+  <img src="https://img.shields.io/badge/Version-2.1.5-0F6B72?style=flat-square" alt="Version 2.1.5" />
   <img src="https://img.shields.io/badge/Android-9.0%2B%20(API%2028%2B)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 9.0+" />
   <img src="https://img.shields.io/badge/ABI-arm64--v8a-1E293B?style=flat-square" alt="arm64-v8a" />
   <img src="https://img.shields.io/badge/Privacy-Offline--First-16A34A?style=flat-square" alt="Offline-First" />
@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/app-debug.apk">
-    <img src="https://img.shields.io/badge/Download%20APK-v2.1.3%20(63.3%20MB)-0F6B72?style=for-the-badge&logo=android&logoColor=white" alt="Download DSG KeyGen APK" />
+    <img src="https://img.shields.io/badge/Download%20APK-v2.1.5%20(63.3%20MB)-0F6B72?style=for-the-badge&logo=android&logoColor=white" alt="Download DSG KeyGen APK" />
   </a>
   &nbsp;
   <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest">
@@ -107,7 +107,7 @@
 
 | File | Version | Package | ABI | Size | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
-| `app-debug.apk` | `2.1.3` | `com.dsg.keygen` | `arm64-v8a` | `63.3 MB` | `A2A42968E88B2EEE8C775C54951DBCCA6424A791C60DAEC2A677456A4B65A1B6` |
+| `app-debug.apk` | `2.1.5` | `com.dsg.keygen` | `arm64-v8a` | `63.3 MB` | `CFA9056E6B316BB12F4F82348CE2897D5A8690FC502533FC6B973D2C5E764985` |
 
 > The APK is now lightweight (**63.3 MB**). The **~167 MB** offline Hinglish Whisper model is downloaded once inside the app on first launch (and can be deleted or re-downloaded anytime under **Settings → Voice Model**).
 
@@ -121,7 +121,7 @@ sha256sum -c SHA256SUMS.txt
 
 ## Quick Setup
 
-1. Install **`app-debug.apk`** (`v2.1.3`) on your Android 9+ (`arm64-v8a`) device.
+1. Install **`app-debug.apk`** (`v2.1.5`) on your Android 9+ (`arm64-v8a`) device.
 2. Open **DSG KeyGen** and complete the setup checklist on the Home screen:
    - **Enable Keyboard**
    - **Set Default Keyboard**
