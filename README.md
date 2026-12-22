@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.1.2-0F6B72?style=flat-square" alt="Version 2.1.2" />
+  <img src="https://img.shields.io/badge/Version-2.1.3-0F6B72?style=flat-square" alt="Version 2.1.3" />
   <img src="https://img.shields.io/badge/Android-9.0%2B%20(API%2028%2B)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 9.0+" />
   <img src="https://img.shields.io/badge/ABI-arm64--v8a-1E293B?style=flat-square" alt="arm64-v8a" />
   <img src="https://img.shields.io/badge/Privacy-Offline--First-16A34A?style=flat-square" alt="Offline-First" />
@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/app-debug.apk">
-    <img src="https://img.shields.io/badge/Download%20APK-v2.1.2%20(230.4%20MB)-0F6B72?style=for-the-badge&logo=android&logoColor=white" alt="Download DSG KeyGen APK" />
+    <img src="https://img.shields.io/badge/Download%20APK-v2.1.3%20(63.3%20MB)-0F6B72?style=for-the-badge&logo=android&logoColor=white" alt="Download DSG KeyGen APK" />
   </a>
   &nbsp;
   <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest">
@@ -39,7 +39,7 @@
   <img src="./preview-row-2.jpg" alt="DSG KeyGen Voice Dictation, Emoji Panel, and 24h Smart Clipboard" width="100%" />
 </p>
 
-> *Note: Preview screenshots reflect an earlier build; v2.1.2 adds sharper English typing accuracy, faster zero-copy `mmap` Whisper loading, cleaner Hinglish voice recognition, and the refreshed Origin Minimal companion app UI.*
+> *Note: Preview screenshots reflect an earlier build; v2.1.3 dramatically reduces the APK size (63.3 MB) by separating the 167 MB offline voice model into a one-time in-app download (with Delete & Re-download in Settings).*
 
 ---
 
@@ -107,9 +107,9 @@
 
 | File | Version | Package | ABI | Size | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
-| `app-debug.apk` | `2.1.2` | `com.dsg.keygen` | `arm64-v8a` | `230.4 MB` | `C0C02A659B3F25E788AEC48EBE2D70BB8A6DBB24A7B8EFC587FEAB7125D5502E` |
+| `app-debug.apk` | `2.1.3` | `com.dsg.keygen` | `arm64-v8a` | `63.3 MB` | `A2A42968E88B2EEE8C775C54951DBCCA6424A791C60DAEC2A677456A4B65A1B6` |
 
-> The APK includes the bundled **~167 MB** offline Whisper model so voice dictation works immediately after installation with no extra downloads.
+> The APK is now lightweight (**63.3 MB**). The **~167 MB** offline Hinglish Whisper model is downloaded once inside the app on first launch (and can be deleted or re-downloaded anytime under **Settings → Voice Model**).
 
 Verify integrity using `SHA256SUMS.txt`:
 
@@ -121,7 +121,7 @@ sha256sum -c SHA256SUMS.txt
 
 ## Quick Setup
 
-1. Install **`app-debug.apk`** (`v2.1.2`) on your Android 9+ (`arm64-v8a`) device.
+1. Install **`app-debug.apk`** (`v2.1.3`) on your Android 9+ (`arm64-v8a`) device.
 2. Open **DSG KeyGen** and complete the setup checklist on the Home screen:
    - **Enable Keyboard**
    - **Set Default Keyboard**
