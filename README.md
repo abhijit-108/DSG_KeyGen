@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.1.1-0F6B72?style=flat-square" alt="Version 2.1.1" />
+  <img src="https://img.shields.io/badge/Version-2.1.2-0F6B72?style=flat-square" alt="Version 2.1.2" />
   <img src="https://img.shields.io/badge/Android-9.0%2B%20(API%2028%2B)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 9.0+" />
   <img src="https://img.shields.io/badge/ABI-arm64--v8a-1E293B?style=flat-square" alt="arm64-v8a" />
   <img src="https://img.shields.io/badge/Privacy-Offline--First-16A34A?style=flat-square" alt="Offline-First" />
@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/app-debug.apk">
-    <img src="https://img.shields.io/badge/Download%20APK-v2.1.1%20(230.3%20MB)-0F6B72?style=for-the-badge&logo=android&logoColor=white" alt="Download DSG KeyGen APK" />
+    <img src="https://img.shields.io/badge/Download%20APK-v2.1.2%20(230.4%20MB)-0F6B72?style=for-the-badge&logo=android&logoColor=white" alt="Download DSG KeyGen APK" />
   </a>
   &nbsp;
   <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest">
@@ -39,7 +39,7 @@
   <img src="./preview-row-2.jpg" alt="DSG KeyGen Voice Dictation, Emoji Panel, and 24h Smart Clipboard" width="100%" />
 </p>
 
-> *Note: Preview screenshots reflect an earlier build; v2.1.1 introduces the refreshed Origin Minimal companion app UI, frosted Liquid Glass bottom pill, Gboard-style suggestion strip with emoji predictions, and floating tablet dismiss arrow.*
+> *Note: Preview screenshots reflect an earlier build; v2.1.2 adds sharper English typing accuracy, faster zero-copy `mmap` Whisper loading, cleaner Hinglish voice recognition, and the refreshed Origin Minimal companion app UI.*
 
 ---
 
@@ -55,15 +55,17 @@
 
 - **Offline Hinglish Voice Dictation**
   - Powered by a bundled on-device **Altslate Small (`Q5_0`)** Whisper model running on CPU (`ARMv8.2 FP16 + dotprod`).
-  - **Low-latency recording & decoding:** zero-allocation primitive `ShortArray` audio buffer, adaptive noise-floor silence detection, gentle clamped peak normalization for quiet tablet mics, and tighter short-clip `audio_ctx`.
-  - Always-on **Smart Punctuation** formats spoken text cleanly with zero added latency (and leaves `"id"` intact instead of rewriting it to `"I'd"`).
+  - **Low-latency recording & decoding:** zero-copy `mmap` model loading (with streaming fallback), 4 CPU threads tuned for ARM big.LITTLE performance cores, 32ms audio reads, faster silence auto-stop (1.15s) and manual-stop tail (280ms), and tighter short-clip `audio_ctx`.
+  - **Cleaner audio & accuracy:** skips dead silence, filters low-end rumble/DC offset with an 80 Hz high-pass filter, trims silence on the filtered signal, boosts quiet tablet mics via clamped RMS gain with a soft-knee limiter, uses `no_speech_prob` + token probabilities with a one-time fallback retry on low-confidence speech, and collapses trailing word loops instead of dropping valid text.
+  - **Long/fast Hinglish support:** higher token ceiling and natural segmentation above 12s, plus tighter Smart Punctuation (no false `?` on indirect statements or awkward commas after verb openers).
   - Persistent **Undo** &amp; **Retry** buttons stay visible on the Voice page until you act on them or edit text.
   - **Hold Spacebar for 750ms** on **both Voice and QWERTY** to **Select All** in the active text box without inserting a space on release.
   - Built-in **Voice Test** card right on the Home screen with live waveform bars to test recording speed and accuracy.
 
 - **Fast, Accurate English &amp; Hinglish QWERTY Keyboard**
   - **English QWERTY opens by default** every time you tap a text box.
-  - **Nearest-key fallback** snaps gap taps to the closest key center so rapid thumb typing never drops letters.
+  - **Accurate touch handling:** exact-rect hit detection with closest-center fallback (no left/up overlap bias), thumb-roll hysteresis on quick taps, higher fast-typing spacebar drag threshold so spaces aren't dropped, and immediate Shift + letter chording.
+  - **Smart auto-correct & live composing:** safe auto-correct on Space for common typos (skips Hinglish and learned words), always-on fuzzy typo suggestions for unknown words, and live composing-word tracking for smoother replacements and backspaces.
   - **Ordered multi-touch rollover queue** commits overlapping 2- and 3-thumb bursts in exact press order.
   - **Gboard-style flat suggestion strip** separated by thin vertical `|` dividers (horizontally scrollable, unchanged keyboard height).
   - **Offline emoji predictions** (English + Hinglish keywords like `hello`, `love`, `thanks`, `bhai`) appended right after word suggestions — tapping appends the emoji without replacing your word.
@@ -105,7 +107,7 @@
 
 | File | Version | Package | ABI | Size | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
-| `app-debug.apk` | `2.1.1` | `com.dsg.keygen` | `arm64-v8a` | `230.3 MB` | `688E1C2DB964965248C444579AB9B41D4CEEF7BDBDEEC19A82C6437D5F9FBF08` |
+| `app-debug.apk` | `2.1.2` | `com.dsg.keygen` | `arm64-v8a` | `230.4 MB` | `C0C02A659B3F25E788AEC48EBE2D70BB8A6DBB24A7B8EFC587FEAB7125D5502E` |
 
 > The APK includes the bundled **~167 MB** offline Whisper model so voice dictation works immediately after installation with no extra downloads.
 
@@ -119,7 +121,7 @@ sha256sum -c SHA256SUMS.txt
 
 ## Quick Setup
 
-1. Install **`app-debug.apk`** (`v2.1.1`) on your Android 9+ (`arm64-v8a`) device.
+1. Install **`app-debug.apk`** (`v2.1.2`) on your Android 9+ (`arm64-v8a`) device.
 2. Open **DSG KeyGen** and complete the setup checklist on the Home screen:
    - **Enable Keyboard**
    - **Set Default Keyboard**
