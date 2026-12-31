@@ -5,23 +5,24 @@
 <h1 align="center">DSG KeyGen</h1>
 
 <p align="center">
-  <strong>Private, offline-first Android voice &amp; typing keyboard built for fast Hinglish and English.</strong>
+  <strong>Private, offline-first Android voice &amp; typing keyboard built for live Hinglish, Banglish, and English.</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-3.1.0-1D3AC8?style=flat-square" alt="Version 3.1.0" />
+  <img src="https://img.shields.io/badge/Version-4.0.2-1D3AC8?style=flat-square" alt="Version 4.0.2" />
   <img src="https://img.shields.io/badge/Android-9.0%2B%20(API%2028%2B)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 9.0+" />
   <img src="https://img.shields.io/badge/ABI-arm64--v8a-1E293B?style=flat-square" alt="arm64-v8a" />
-  <img src="https://img.shields.io/badge/Privacy-Offline--First-16A34A?style=flat-square" alt="Offline-First" />
+  <img src="https://img.shields.io/badge/Engine-TinyASR%20INT4-7C3AED?style=flat-square" alt="TinyASR INT4" />
+  <img src="https://img.shields.io/badge/Privacy-100%25%20On--Device-16A34A?style=flat-square" alt="100% On-Device" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/DSG-KeyGen-v3.1.0.apk">
-    <img src="https://img.shields.io/badge/Standard%20APK-v3.1.0%20(13.6%20MB)-1D3AC8?style=for-the-badge&logo=android&logoColor=white" alt="Download Standard APK" />
+  <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/DSGKeyGen-4.0.2.apk">
+    <img src="https://img.shields.io/badge/Standard%20APK-v4.0.2%20(96.7%20MB)-1D3AC8?style=for-the-badge&logo=android&logoColor=white" alt="Download Standard APK" />
   </a>
   &nbsp;
-  <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/DSG-KeyGen-v3.1.0_offline-only.apk">
-    <img src="https://img.shields.io/badge/Offline--Only%20APK-v3.1.0%20(608.6%20MB)-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Download Offline-Only APK" />
+  <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/DSGKeyGen-4.0.2_offline-only.apk">
+    <img src="https://img.shields.io/badge/Offline--Only%20APK-v4.0.2%20(96.5%20MB)-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Download Offline-Only APK" />
   </a>
   &nbsp;
   <a href="https://github.com/abhijit-108/DSG_KeyGen/releases/latest">
@@ -48,82 +49,94 @@
   <img src="./preview-row-3.jpg" alt="DSG KeyGen Test Lab, Clipboard Manager, and Dark Theme" width="100%" />
 </p>
 
+> *Screenshots will be refreshed in a later update to showcase the v4.0.2 live streaming voice panel and Hinglish / Banglish pills.*
+
 ---
 
 ## Overview
 
-**DSG KeyGen** is a privacy-first Android keyboard combining an **on-device Whisper voice engine** for Roman Hinglish dictation with a fast, accurate English/Hinglish keyboard, a built-in **Test Lab**, a **24-hour Smart Clipboard**, top-bar **Emoji Search**, **6 customizable themes**, and a frosted-glass bottom navigation bar.
+**DSG KeyGen** is a privacy-first Android IME keyboard powered by **TelegramMessenger/TinyASR** (`dkaraush/tinyasr` Rust C API + ARM64 JNI) for ultra-fast, fully offline **live streaming** voice dictation in **Hinglish (Hindi + English)**, **Banglish (Bengali + English)**, Marathi, and Urdu — paired with a fast English/Hinglish keyboard, **Test Lab**, **24-hour Smart Clipboard**, **Emoji Search**, and **6 customizable themes**.
 
-Available in **two editions** from every release:
-- **Standard Edition (`DSG-KeyGen-v3.1.0.apk`, 13.6 MB):** Lightweight APK with built-in GitHub updates. Downloads the **Oriserve Apex · Turbo** voice model once on demand and runs offline afterward.
-- **Offline-Only Edition (`DSG-KeyGen-v3.1.0_offline-only.apk`, 608.6 MB):** Bundles the **Oriserve Apex · Turbo** voice model directly inside the APK. **Zero `INTERNET` permission, zero update checks** — completely offline, private, and self-contained from first launch.
+Both editions ship **100% self-contained** with every voice model and Romanization lexicon bundled directly inside the APK — no separate model downloads required:
 
-> **Private by Design:** Voice transcription, dictionary learning, spell correction, emoji suggestions, and clipboard history all run 100% locally on your device. Nothing you type, say, or copy is ever sent to any server. In the **Offline-Only Edition**, Android internet access is removed entirely at the manifest level.
+- **Standard Edition (`DSGKeyGen-4.0.2.apk`, 96.66 MB):** All voice models bundled offline + built-in GitHub Releases updater (blocks downgrades).
+- **Offline-Only Edition (`DSGKeyGen-4.0.2_offline-only.apk`, 96.54 MB):** Identical voice models and features with **zero `INTERNET` permission, zero `REQUEST_INSTALL_PACKAGES` permission, and no updater UI**.
+
+> **Private by Design:** Voice transcription, language detection, Romanization, dictionary learning, spell correction, emoji suggestions, and clipboard history all run 100% locally on your device. Nothing you type, say, or copy ever leaves your phone.
+
+---
+
+## Tech Stack (v4.0.2)
+
+| Layer | Component | Details |
+| --- | --- | --- |
+| **Speech Recognition** | **TelegramMessenger/TinyASR** (`dkaraush/tinyasr`, ABI v10) | Rust static library (`libtinyasr.a`) compiled for `arm64-v8a` via `cargo-ndk`, wrapped in C++17 JNI (`libtinyasr_jni.so`), pinned to big CPU cores (`pinToBigCores()`) |
+| **Hindi / Mixed Model** | `hi-mr-ur.tzf` (`41 MB`, INT4 TZF) | Zipformer + TDT, `640 ms` chunk, 5 slots (`hi`, `hi-Deva`, `mr`, `mr-Deva`, `ur`), outputs mixed Devanagari + English, default `beam = 4` |
+| **Bengali Model** | `bn.tzf` (`38 MB`, INT4 TZF) | Zipformer + TDT, `320 ms` chunk, `bn`, kept cached in memory alongside Hindi for instant 0 ms switching |
+| **Voice Activity Detection** | `silero_vad.onnx` (`2.2 MB`) | Native Silero VAD (v5/v6) inside TinyASR and `tinylid` |
+| **Paragraph Formatting** | `tinypar.tpar` (`790 KB`) | Native TPAR4 model for automatic line & paragraph breaks on longer dictations |
+| **Spoken Language ID** | `tinylid.bin` (`4.2 MB`) | 79-class on-device spoken LID (optional Auto Hindi/Bengali toggle in Settings) |
+| **Romanization (Tier 1 + 2)** | `DevanagariRomanizer` + `BengaliRomanizer` | Curated chat overrides → **39,939-word offline consensus lexicons** (`hi_roman_lexicon.tsv`: 19,949 words, `bn_roman_lexicon.tsv`: 19,990 words from Google Dakshina + AI4Bharat Aksharantar, `454.6 KB` compressed) → rule-based fallbacks (Hindi schwa deletion, Bengali `ya`-phala & `ba`-phala) |
+| **Smart Punctuation** | `HinglishFormatter` | Hinglish, Banglish, and English `?` / `!` smart detection (overrides flat `.`), casual trailing-period omission while preserving inter-sentence `.`, decimals (`3.5`), URLs, abbreviations (`Dr.`), and spoken commands |
+| **Keyboard & UI** | Kotlin + Android IME + Jetpack Compose | Material 3 companion app, native `InputMethodService` keyboard, big `?123` numpad, 45,000+ offline English words + bigrams, 24h Smart Clipboard |
+| **Build & Toolchain** | Android SDK 36 (`minSdk 28`), NDK 29, CMake 3.22.1, Gradle | `arm64-v8a` only, `online` and `offline` product flavors |
 
 ---
 
 ## Features
 
-- **Offline Hinglish Voice Dictation**
-  - Powered by **Oriserve Apex · Turbo (`Q5_1`, 595 MB)** as the single flagship offline model for the strongest Hindi and Roman Hinglish accuracy.
-  - **Runtime ARM64 SIMD acceleration** and smart high-frequency core selection for significantly faster transcription without losing quality.
-  - **Reliable short-clip recognition:** Speaking for 2–3 seconds transcribes cleanly without false "No speech" drops or repetition loops.
-  - **Silero neural VAD**, **Smart punctuation**, and **Spoken punctuation** are always ON for clean speech detection and natural punctuation.
-  - **Clean raw mic audio:** Extra noise-suppression and AI denoiser layers were removed after real-device testing proved raw mic audio delivers clearer Hindi/Hinglish recognition.
-  - **Manual-stop recording** with a glowing voice orb, clean timer, and a minimal stop-to-text speed readout (total time + model time + RTF).
+- **Live Streaming Voice Dictation**
+  - Words stream live directly into the target app's text field (`InputConnection.setComposingText`) and commit smoothly sentence-by-sentence.
+  - Bottom-corner **`Hinglish`** and **`Banglish`** pills inside the voice hero card for instant one-tap switching (`Hinglish` selected by default; optional **Auto-detect Hindi / Bengali** toggle in Settings).
+  - Live **End-of-Turn (`EOU`)** confidence and latency readout.
+  - **Context biasing** via `tinyasr_session_set_context` using your dictionary words.
+  - **Upgrading from v3.x:** Automatically cleans up legacy Whisper/GGUF model files and cached APKs on startup (~596 MB freed).
+
+- **Live Standalone Voice Commands**
+  - Execute instantly mid-session without typing the command words:
+    - **Clear all** (`"clear all"`, `"delete all"`, `"clear everything"`, `"sab clear karo"`) — saves a snapshot so **Undo** restores it
+    - **Undo / Redo** (`"undo"`, `"undo last"`, `"scratch that"`, `"redo"`) — restores cleared text, removes the last voice sentence, or deletes back to the previous sentence boundary
+    - **New line** (`"new line"`, `"next line"`, `"newline"`, `"enter"`)
+    - **Send it** (`"send it"`, `"sendit"`, `"sended"`, `"send"`, `"send message"`) — forces `IME_ACTION_SEND` so it sends in apps like WhatsApp even when "Enter is send" is off (without changing your keyboard Enter key)
+
+- **Smart Punctuation & Romanization**
+  - Keeps exact English spellings verbatim alongside Romanized Hindi or Bengali.
+  - Smartly detects Hinglish, Banglish, and English `?` and `!` even when the raw transcript ends in `.`.
+  - Casual chat mode keeps `.` between sentences inside a paragraph while omitting the unnecessary final trailing `.`.
 
 - **Test Lab**
-  - Record a clip and test **Oriserve Apex · Turbo** directly with raw and formatted output, noise floor, SNR, peak stats, and timing readout.
+  - Record once and compare **`TinyASR Hi`** and **`TinyASR Bn`** side-by-side with raw output, formatted output, decode speed, and RTF.
 
-- **Fast, Accurate English &amp; Hinglish Keyboard**
-  - **45,000+ offline words**, common chat contractions (`don't`, `can't`, `I'm`, `you're`), and natural next-word predictions (with proper capitalization for `I`, `I'm`, `I've`, `I'll`, `I'd`).
-  - **Smarter prefix &amp; context suggestions:** Typing prefixes like `accu` immediately brings up `accuracy`, `accurate`, `accused`, and `accurately`.
-  - **Private personal frequency boost:** Boosts the everyday words you type most without cluttering **Settings → Learned words**.
-  - **Tap-to-save learned words &amp; custom words:** Space and Enter never auto-save typos; manage saved words in **Settings → Learned words** and **Settings → Custom words**.
-  - **Instant suggestion tap feel:** Snappy press feedback with zero sluggish ripple delay, plus smarter `a`/`an` grammar hints and safe auto-correct on Space.
-  - **Safer typing &amp; Spacebar:** Tapping Space while text is selected (including after holding Space to Select All) never wipes your text — only **Backspace** deletes selected text. Wider Spacebar, extended outer edge hit zones (`A`/`L`), safer thumb-roll handling, and reliable Shift toggle-off behavior.
-  - **Gboard-style big numpad (`?123`):** Stacked `+ - * /` operator strip, large `1–9` grid, `!?#` / `12/34` symbol navigation, and `ABC` return key.
-  - **Live emoji suggestions** and smart clipboard bar behavior (only fills the top bar when the field is empty so predictions stay visible while typing).
-  - **Hold Spacebar** on an empty text box to open Settings, or hold when text is present to Select All.
-
-- **Emoji Search &amp; 24h Smart Clipboard**
-  - Compact **Search emojis** pill right at the top of the emoji panel to search by mood, word, or full Unicode name.
-  - **24-hour Smart Clipboard** both inside the keyboard and in its own **Clipboard** app tab: short text cards stay compact, photo/screenshot cards stay taller, and long-pressing pins important items permanently.
-
-- **Modern Companion App, Updates Screen &amp; 6 Themes**
-  - Redesigned **Home**, **Settings**, and **Test Lab** with a raised frosted-glass 4-tab bar (**Home**, **Test Lab**, **Clipboard**, **Settings**).
-  - Proper **Back button navigation** inside Settings (returns to the Settings list and then Home instead of exiting the app).
-  - **Redesigned Updates screen** *(Standard Edition)*: side-by-side **Installed | Latest** version card, centered status message, **`Check again`** button, top-right **`GitHub ›`** link, and compact expandable release cards with APK size chips.
-  - **Offline-Only Edition** removes the Updates screen and all network checks entirely, showing `Edition: v3.1.0 · Offline · No Internet`.
-  - **3 deep light themes:** Mist Indigo, Lavender, Sage Slate.
-  - **3 dark themes:** Abyss Cyan, Midnight, Plum Dark.
+- **Fast English & Hinglish Keyboard**
+  - **45,000+ offline words**, common contractions, natural next-word predictions, `a`/`an` grammar hints, safe auto-correct on Space, and Custom words.
+  - Big Gboard-style `?123` numpad, **Emoji Search**, **24-hour Smart Clipboard** (text + screenshot cards with pin support), **6 themes** (3 light, 3 dark), and Back-button-aware Settings navigation.
 
 ---
 
-## Download &amp; Verify
+## Download & Verify
 
-- **Standard Edition (13.6 MB):** [DSG-KeyGen-v3.1.0.apk](https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/DSG-KeyGen-v3.1.0.apk)
-- **Offline-Only Edition (608.6 MB):** [DSG-KeyGen-v3.1.0_offline-only.apk](https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/DSG-KeyGen-v3.1.0_offline-only.apk)
+- **Standard Edition (96.66 MB):** [DSGKeyGen-4.0.2.apk](https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/DSGKeyGen-4.0.2.apk)
+- **Offline-Only Edition (96.54 MB):** [DSGKeyGen-4.0.2_offline-only.apk](https://github.com/abhijit-108/DSG_KeyGen/releases/latest/download/DSGKeyGen-4.0.2_offline-only.apk)
 - **Releases Page:** [github.com/abhijit-108/DSG_KeyGen/releases/latest](https://github.com/abhijit-108/DSG_KeyGen/releases/latest)
 
 | File | Edition | Version | Package | ABI | Size | SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `DSG-KeyGen-v3.1.0.apk` | Standard (auto-updates) | `3.1.0` | `com.dsg.keygen` | `arm64-v8a` | `13.59 MB` | `73bf1523566c7cf560f0ff234f0f04ebaadd2a1b945502222959b0f515b6e6a9` |
-| `DSG-KeyGen-v3.1.0_offline-only.apk` | Offline-Only (model bundled, no internet) | `3.1.0` | `com.dsg.keygen` | `arm64-v8a` | `608.63 MB` | `28b8f82555ad78a572dac99af539519b938a6983063c7b709cbd8d2d180a700b` |
+| `DSGKeyGen-4.0.2.apk` | Standard (in-app updates) | `4.0.2` (`4`) | `com.dsg.keygen` | `arm64-v8a` | `96.66 MB` | `02b32f331401781ed2f90de6d34cef0e05e42c1de4554908fc523f1628a3950a` |
+| `DSGKeyGen-4.0.2_offline-only.apk` | Offline-Only (no internet) | `4.0.2` (`4`) | `com.dsg.keygen` | `arm64-v8a` | `96.54 MB` | `e261dc3273269da0e16ca6548695c6aeabcef0c712eefdfa93bfb5cf3d57e3bb` |
 
-> Both APKs share the same package (`com.dsg.keygen`). Choose **one**: the lightweight Standard APK for in-app updates, or the Offline-Only APK for zero-internet, self-contained use.
+> Both APKs share the same package (`com.dsg.keygen`) and bundle all models and lexicons offline. Choose **Standard** for in-app GitHub updates, or **Offline-Only** for zero internet permissions.
 
 ---
 
 ## Quick Setup
 
-1. Install your chosen APK (`v3.1.0`) on your Android 9+ (`arm64-v8a`) device.
+1. Install your chosen APK (`v4.0.2`) on an Android 9+ (`arm64-v8a`) device.
 2. Open **DSG KeyGen** and complete setup on the Home screen:
    - **Enable Keyboard**
    - **Set Default Keyboard**
    - **Allow Microphone Permission** *(for offline voice dictation)*
-   - *(Standard Edition only)* Download **Oriserve Apex · Turbo (595 MB)** once from **Settings → Voice Model**. *(Offline-Only already has it built in.)*
-3. *(Optional)* Open the **Clipboard** tab or keyboard panel and allow screenshot access once to keep newly captured screenshots for 24 hours.
+3. *(Optional)* Open the **Clipboard** tab or keyboard panel and grant screenshot access once to save newly captured screenshots for 24 hours.
+4. *(Optional)* Open **Settings** to toggle **Auto-detect Hindi / Bengali**, **Romanize Hindi / Bengali**, or choose a language slot (`hi`, `hi-Deva`, `mr`, `ur`).
 
 ---
 
@@ -131,12 +144,12 @@ Available in **two editions** from every release:
 
 | Permission | Standard Edition | Offline-Only Edition | Purpose |
 | --- | :---: | :---: | --- |
-| `RECORD_AUDIO` | Yes | Yes | On-device offline voice dictation |
+| `RECORD_AUDIO` | Yes | Yes | On-device offline live voice dictation |
 | `READ_MEDIA_IMAGES` / `READ_EXTERNAL_STORAGE` (API ≤ 32) | Yes | Yes | Optional capture of recent screenshots into the 24h Clipboard |
-| `INTERNET` | Yes | **Removed** | **Used only** for checking/downloading updates and the Apex voice model from GitHub Releases |
-| `REQUEST_INSTALL_PACKAGES` | Yes | **Removed** | Opens the Android installer after downloading an update APK from GitHub Releases |
+| `INTERNET` | Yes | **Removed** | **Used only** for checking/downloading updates from GitHub Releases |
+| `REQUEST_INSTALL_PACKAGES` | Yes | **Removed** | Opens the Android installer after downloading an update APK |
 
-All typing, voice dictation, learned words, custom words, emoji predictions, and clipboard data stay strictly on your device.
+All typing, voice dictation, Romanization, learned words, custom words, emoji predictions, and clipboard data stay strictly on your device.
 
 ---
 
